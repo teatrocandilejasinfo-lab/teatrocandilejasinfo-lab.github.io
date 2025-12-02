@@ -1,0 +1,461 @@
+/*
+ * Diseño Final: CLARO / Minimalista (SIN LOGO DE IMAGEN)
+ * -----------------------------------------------------
+ * MODIFICACIÓN: Tarjetas de obras más grandes y con efecto moderno 3D.
+ * Color de Acento: Rojo Butaca (#E50914)
+ */
+
+/* Base y Reset */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: #333; /* Texto principal oscuro */
+    background-color: #f7f7f7; 
+    /* Fondo BLANCO con Textura sutil */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="%23f7f7f7"/><path fill="%23e8e8e8" d="M0 0h100v100H0z" opacity="0.4"><animate attributeName="opacity" values="0.4;0.2;0.4" dur="10s" repeatCount="indefinite"/></path><path fill="%23d4d4d4" d="M0 0h10v10H0zM10 10h10v10H10zM20 20h10v10H20zM30 30h10v10H30zM40 40h10v10H40zM50 50h10v10H50zM60 60h10v10H60zM70 70h10v10H70zM80 80h10v10H80zM90 90h10v10H90z" opacity="0.2"/></svg>');
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Utilidades */
+.section-padding {
+    padding: 100px 5%; 
+}
+
+.background-dark { 
+    background-color: #e8e8e8;
+}
+
+.color-light { 
+    color: #333 !important;
+}
+
+.main-content {
+    max-width: 1300px; 
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* --- Encabezado (Header) - GRIS CLARO --- */
+.header {
+    background-color: #d8d8d8; 
+    color: #333; 
+    padding: 18px 5%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+    /* Textura sutil en el header */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="%23d8d8d8"/><path fill="%23c0c0c0" d="M0 0h100v100H0z" opacity="0.4"><animate attributeName="opacity" values="0.4;0.2;0.4" dur="10s" repeatCount="indefinite"/></path></svg>');
+}
+
+/* Columna Izquierda: Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    justify-content: flex-start; 
+}
+
+/* Columna Central: Título del Teatro */
+.logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2em; 
+    font-weight: 900; 
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #333; 
+    text-shadow: none; 
+    transition: color 0.3s ease;
+}
+
+.logo-text:hover {
+    color: #000; 
+    text-shadow: none; 
+}
+
+
+/* Columna Derecha: Navegación */
+.nav-menu {
+    justify-self: flex-end; 
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu ul li {
+    margin-left: 30px; 
+}
+
+.nav-menu a {
+    color: #555; 
+    font-weight: 500;
+    font-size: 0.95em; 
+    padding: 5px 0;
+    transition: color 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-menu a:hover {
+    color: #E50914; 
+    text-shadow: 0 0 5px rgba(229, 9, 20, 0.4); 
+}
+
+/* --- Títulos de Sección --- */
+.section-title {
+    font-family: 'Poppins', sans-serif; 
+    text-align: center;
+    font-size: 4.5em; 
+    font-weight: 800; 
+    color: #E50914; 
+    margin-bottom: 5px;
+    letter-spacing: 4px; 
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-shadow: none; 
+}
+
+.section-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-size: 1.3em; 
+    color: #666; 
+    margin-bottom: 80px;
+    font-weight: 400;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Cartelera de Obras (Cards) - AJUSTADAS Y MODERNAS --- */
+.obras-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; /* Separación ligeramente mayor */
+    justify-content: center;
+    perspective: 1200px; 
+}
+
+.obra-card {
+    background-color: #fff; 
+    border: 1px solid #e8e8e8;
+    border-radius: 10px; /* Bordes más redondeados */
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); /* Sombra inicial */
+    width: 100%;
+    max-width: 280px; /* <-- CUADROS MÁS GRANDES */
+    
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+    
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    
+    /* Configuración para el efecto 3D */
+    transform-style: preserve-3d;
+}
+
+/* Efecto de movimiento 3D se aplica mediante JS, pero la base es esta: */
+.obra-card:hover {
+    transform: scale(1.03); /* Ligeramente más grande */
+    box-shadow: 0 15px 40px rgba(229, 9, 20, 0.3); /* Sombra roja mayor y más profunda */
+    border-color: #E50914;
+}
+
+/* Capa de brillo sutil que se moverá con JS */
+.obra-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.obra-card:hover::before {
+    opacity: 1;
+}
+
+.obra-img-container {
+    width: 100%;
+    padding-bottom: 140%; /* Proporción ligeramente más alargada */
+    position: relative;
+    overflow: hidden;
+}
+
+.obra-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(1) contrast(1); 
+    transition: filter 0.5s ease-in-out;
+}
+
+.obra-info {
+    padding: 25px 20px; /* Más padding para más espacio */
+    text-align: center;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.obra-info h2 {
+    font-family: 'Poppins', sans-serif; 
+    font-size: 1.5em; /* Título un poco más grande */
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333; 
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* Botón Comprar Entradas */
+.btn-comprar {
+    display: block;
+    background-color: #E50914;
+    color: #fff;
+    padding: 15px 30px; /* Botón más grande */
+    border-radius: 6px; 
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    font-size: 1.05em;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(229, 9, 20, 0.4);
+    margin-top: auto; 
+}
+
+.btn-comprar:hover {
+    background-color: #c40812;
+    transform: scale(1.02); 
+    box-shadow: 0 6px 15px rgba(229, 9, 20, 0.6);
+}
+
+/* Estilo para las obras 'Muy Pronto' */
+.tag-pronto {
+    /* Mantener el diseño llamativo */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    background-color: #E50914; 
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 10;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.8);
+    transition: all 0.5s ease;
+}
+
+
+/* --- SECCIÓN CONTACTO (Sin cambios) --- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-info, .contact-form {
+    background-color: #fff; 
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); 
+    border-top: 5px solid #E50914; 
+}
+
+.contact-info h3, .contact-form h3 {
+    font-family: 'Poppins', sans-serif; 
+    color: #E50914; 
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.contact-info p {
+    color: #333; 
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-info i {
+    color: #E50914; 
+    font-size: 1.2em;
+    margin-right: 15px;
+    margin-top: 3px;
+}
+
+/* Estilos de Formulario */
+.contact-form input[type="text"], 
+.contact-form input[type="email"], 
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc; 
+    background-color: #fff; 
+    color: #333; 
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: #E50914; 
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.3);
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    background-color: #E50914; 
+    color: #fff;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #c40812;
+    transform: translateY(-1px);
+}
+
+/* --- Pie de Página (Footer) --- */
+.footer {
+    background-color: #d8d8d8; 
+    padding: 30px 5%;
+    border-top: 2px solid #ccc; 
+    text-align: center;
+    color: #555;
+}
+
+.footer-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    color: #555;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #E50914; 
+    font-size: 1.5em;
+    transition: color 0.3s ease-in-out, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #333; 
+    transform: scale(1.1);
+}
+
+/* --- Media Queries --- */
+@media (min-width: 1200px) {
+    .obras-container {
+        gap: 30px;
+    }
+    .obra-card {
+        width: calc(25% - 22.5px); /* Ajuste para que quepan 4 en vez de 5 */
+        max-width: 280px; 
+    }
+}
+
+/* Ajustes para tabletas y móviles */
+@media (max-width: 900px) {
+    .header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .logo-container {
+        justify-content: center; 
+    }
+    .logo-text {
+        font-size: 1.8em; 
+    }
+    .nav-menu {
+        justify-self: center;
+    }
+    .nav-menu ul li {
+        margin: 0 15px;
+    }
+    .obra-card {
+        max-width: 250px; /* Ajuste para tablets */
+    }
+
+    /* Contacto en una sola columna para móviles */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-title {
+        font-size: 3em;
+    }
+    .logo-container {
+        flex-direction: column;
+    }
+    .footer-content {
+        justify-content: center;
+        text-align: center;
+    }
+    .footer-content p {
+        width: 100%;
+    }
+}
